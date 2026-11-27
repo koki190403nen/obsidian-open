@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Open in Obsidian</title>
+<style>
+  body { font-family: system-ui, sans-serif; background: #fff; color: #222; margin: 0; padding: 32px 16px; text-align: center; }
+  a.btn { display: inline-block; margin-top: 16px; padding: 12px 24px; border-radius: 8px; background: #7c3aed; color: #fff; text-decoration: none; font-size: 18px; }
+  p.err { color: #b91c1c; }
+  @media (prefers-color-scheme: dark) { body { background: #1e1e1e; color: #ddd; } }
+</style>
+</head>
+<body>
+<p id="msg">Obsidian を開いています…</p>
+<a id="go" class="btn" href="#" hidden>Obsidian で開く</a>
+<script>
+  // 使い方: index.html#vault=<Vault名>&file=<Vault内のパス>
+  // # より後ろはサーバーへ送られない。obsidian://open 以外へは飛ばない。
+  (function () {
+    var p = new URLSearchParams(location.hash.slice(1));
+    var vault = p.get("vault"), file = p.get("file");
+    var msg = document.getElementById("msg"), go = document.getElementById("go");
+    if (!vault || !file) {
+      msg.textContent = "リンクに vault と file がありません。";
+      msg.className = "err";
+      return;
+    }
+    var url = "obsidian://open?vault=" + encodeURIComponent(vault) +
+              "&file=" + encodeURIComponent(file);
+    go.href = url;
+    go.hidden = false;
+    location.href = url;
+  })();
+</script>
+</body>
+</html>
